@@ -3229,18 +3229,18 @@ function webgl_primitive_cuboid(args){
     core_object_defaults({
       'object': args,
       'defaults': {
-        'back': {},
-        'bottom': {},
+        'back': true,
+        'bottom': true,
         'character': webgl_character_base,
-        'front': {},
+        'front': true,
         'groups': [],
-        'left': {},
+        'left': true,
         'prefix': entity_id_count,
-        'right': {},
+        'right': true,
         'size_x': 1,
         'size_y': 1,
         'size_z': 1,
-        'top': {},
+        'top': true,
       },
     });
     const prefab_args = webgl_prefab_args(args);
