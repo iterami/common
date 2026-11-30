@@ -2354,20 +2354,25 @@ function webgl_logic_entity(entity){
                     continue;
                 }
                 const character = webgl_characters[id];
+                const character_x = character.position_x - character.collide_xz;
+                const character_y = character.position_y - character.collide_bottom;
+                const character_z = character.position_z - character.collide_xz;
+                const character_range_xz = character.collide_xz * 2;
+                const character_range_y = character.collide_bottom + character.collide_top;
 
                 if(math_cuboid_overlap({
-                    'depth0': character.collide_xz,
-                    'depth1': range_x,
+                    'x0': character_x,
+                    'y0': character_y,
+                    'z0': character_z,
+                    'depth0': character_range_xz,
                     'height0': character.collide_bottom + character.collide_top,
-                    'height1': range_y,
-                    'width0': character.collide_xz,
-                    'width1': range_z,
-                    'x0': character.position_x,
+                    'width0': character_range_xz,
                     'x1': event_x,
-                    'y0': character.position_y - character.collide_bottom,
                     'y1': event_y,
-                    'z0': character.position_z,
                     'z1': event_z,
+                    'depth1': range_x,
+                    'height1': range_y,
+                    'width1': range_z,
                   })){
                     webgl_event({
                       'parent': entity,
