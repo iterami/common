@@ -692,10 +692,13 @@ function core_repo_init({
           'group': tab.group,
           'id': id,
           'label': tab.label,
+          'parent': tab.parent,
         });
         if(tab.default){
             core_tab_switch('tab_' + id);
-            have_default = true;
+            if(tab.group === 'core_menu'){
+                have_default = true;
+            }
         }
     }
     if(storage_controls){
@@ -1084,6 +1087,7 @@ function core_tab_create({
   group,
   id,
   label,
+  parent = 'core_menu',
   todo,
 } = {}){
     const tabs_id = 'tabs_' + group;
@@ -1091,15 +1095,16 @@ function core_tab_create({
 
     let tabs = core_getelement(tabs_id);
     if(!tabs){
+        const element = core_getelement(parent);
         tabs = core_html({
-          'parent': core_elements.core_menu,
+          'parent': element,
           'properties': {
             'id': tabs_id,
           },
           'todo': 'append',
         });
         core_html({
-          'parent': core_elements.core_menu,
+          'parent': element,
           'properties': {
             'className': 'tabcontents',
             'id': tabcontents_id,
