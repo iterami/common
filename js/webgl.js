@@ -2370,9 +2370,9 @@ function webgl_logic_entity(entity){
                     'x1': event_x,
                     'y1': event_y,
                     'z1': event_z,
-                    'depth1': range_x,
+                    'depth1': range_z,
                     'height1': range_y,
-                    'width1': range_z,
+                    'width1': range_x,
                   })){
                     webgl_event({
                       'parent': entity,
