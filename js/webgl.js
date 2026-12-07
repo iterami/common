@@ -2451,11 +2451,12 @@ function webgl_logic_entity(entity){
     }
 
     if(entity.light_range > 0){
+        const position = webgl_get_position(entity);
         webgl_shader_light_color.push(...entity.light_color);
         webgl_shader_light_position.push(
-          entity.position_x,
-          entity.position_y,
-          entity.position_z
+          position.x,
+          position.y,
+          position.z
         );
         webgl_shader_light_range.push(entity.light_range);
     }
